@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #2b0000, #5c0000, #2b0000);
+  overflow: hidden;
+  position: relative;
+  color: #fff;
+}
+
+/* Fundo elegante com partículas sutis */
+body::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: drift 30s linear infinite;
+  z-index: 0;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(80px, 80px); }
+}
+
+/* Container central glassmorphism avançado */
+#container {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 550px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+  padding: 50px 30px;
+  text-align: center;
+  animation: fadeIn 1.2s ease forwards;
+}
+
+/* Texto digitando inicial */
+#intro {
+  font-size: 1.5em;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeInText 1.5s ease forwards;
+  color: #ffe6e6;
+}
+
+/* Título elegante */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3em;
+  font-weight: 700;
+  margin-bottom: 35px;
+  display: none;
+  color: #ffd6d6;
+  text-shadow: 0 0 12px rgba(255,200,200,0.4);
+  animation: slideUp 1s ease forwards;
+}
+
+/* Área dos botões */
+.buttons {
+  display: none;
+  flex-direction: row;
+  gap: 25px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* Botões minimalistas e elegantes */
+button {
+  font-size: 1.15em;
+  padding: 12px 35px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+button:hover {
+  background: rgba(255,255,255,0.18);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Botão SIM */
+#yes {
+  border-color: #ffb3b3;
+}
+
+/* Botão NÃO */
+#no {
+  border-color: #ff8080;
+}
+
+/* Mensagens */
+#message, #extra {
+  opacity: 0;
+  transition: opacity 1s ease;
+  margin-top: 40px;
+  color: #ffdede;
+}
+
+#message {
+  font-size: 1.9em;
+  font-weight: 600;
+}
+
+#extra {
+  font-size: 1.25em;
+  font-style: italic;
+  margin-top: 15px;
+}
+
+/* Container de imagens */
+#images-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 30px;
+  gap: 15px;
+}
+
+/* Animação de entrada suave para imagens */
+.image-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: imageFadeUp 0.8s forwards;
+}
+
+@keyframes imageFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Corações elegantes flutuantes */
+.heart {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 10px);
+  font-size: 24px;
+  opacity: 0.9;
+  animation: float 4s ease-out forwards;
+  filter: drop-shadow(0 0 6px rgba(255,150,150,0.6));
+}
+
+/* Animações */
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-700px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInText {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(25px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2.2em;
+  }
+
+  button {
+    font-size: 1em;
+    padding: 10px 25px;
+  }
+
+  #message {
+    font-size: 1.5em;
+  }
+
+  #extra {
+    font-size: 1.1em;
+  }
+
+  #images-container img {
+    width: 120px;
+  }
+}

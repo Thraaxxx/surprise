@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quer namorar comigo?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="container">
+    <div id="intro"></div>
+    <h1>Quer namorar comigo? ❤️</h1>
+    <div class="buttons">
+      <button id="yes">Sim!</button>
+      <button id="no">Não 😅</button>
+    </div>
+    <div id="message">Eu tenho a sorte de ter um amor tranquilo. Igual a fruta mordida.</div>
+    <div id="extra">Teu nome repousa em mim,
+como o eco de um sonho antigo,
+onde o tempo não separa,
+apenas ensina o caminho
+de voltar ao abrigo... teu olhar.</div>
+    <div id="images-container"></div> <!-- Aqui vão as imagens -->
+  </div>
+
+  <script>
+    const intro = document.getElementById("intro");
+    const question = document.querySelector("h1");
+    const buttons = document.querySelector(".buttons");
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const message = document.getElementById("message");
+    const extra = document.getElementById("extra");
+    const imagesContainer = document.getElementById("images-container");
+
+    const text = "Tem algo que eu venho querendo te dizer há um tempinho... ❤️";
+
+    let i = 0;
+    function typeEffect() {
+      if (i < text.length) {
+        intro.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeEffect, 60);
+      } else {
+        setTimeout(() => {
+          intro.style.opacity = 0;
+          setTimeout(() => {
+            intro.style.display = "none";
+            question.style.display = "block";
+            buttons.style.display = "flex";
+          }, 1000);
+        }, 1500);
+      }
+    }
+
+    window.onload = () => {
+      intro.style.opacity = 1;
+      typeEffect();
+    };
+
+    // Botão "Não" fugindo
+    noBtn.addEventListener("mouseenter", () => {
+      const bodyRect = document.body.getBoundingClientRect();
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+      const randomX = Math.random() * (bodyRect.width - btnWidth);
+      const randomY = Math.random() * (bodyRect.height - btnHeight);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+    });
+
+    // Botão "Sim" -> mensagem + explosão de corações + imagens
+    yesBtn.addEventListener("click", () => {
+      message.style.opacity = 1;
+      extra.style.opacity = 1;
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+
+      // Explosão de corações aleatória
+      for (let j = 0; j < 50; j++) {
+        const heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.style.position = "absolute";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+        heart.style.fontSize = 15 + Math.random() * 25 + "px";
+        heart.style.opacity = Math.random();
+        heart.style.transition = "all 2s ease-out";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.style.transform = `translate(${Math.random()*200-100}px, -${Math.random()*600+300}px) rotate(${Math.random()*360}deg)`;
+          heart.style.opacity = 0;
+        }, 50);
+
+        setTimeout(() => heart.remove(), 2500);
+      }
+
+      // Imagens a serem exibidas
+      const images = [
+        "1.jpeg",
+        "2.jpeg",
+        "3.jpeg"
+      ];
+
+      images.forEach((src, index) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = "Imagem especial";
+        img.style.width = "150px";
+        img.style.margin = "10px";
+        img.style.borderRadius = "15px";
+        img.style.boxShadow = "0 8px 20px rgba(0,0,0,0.3)";
+        img.style.transition = "transform 0.5s ease";
+
+        // efeito hover elegante
+        img.addEventListener("mouseenter", () => img.style.transform = "scale(1.1)");
+        img.addEventListener("mouseleave", () => img.style.transform = "scale(1)");
+
+        // animação cinematográfica
+        img.classList.add("image-animate");
+        img.style.animationDelay = `${index * 0.3}s`;
+
+        imagesContainer.appendChild(img);
+      });
+    });
+  </script>
+</body>
+</html>
